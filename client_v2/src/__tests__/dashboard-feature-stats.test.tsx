@@ -113,12 +113,6 @@ vi.mock('panel/components/Dashboard/blocks/StatCard', () => ({
         THREATS: 'threats',
         ADULT: 'adult',
     },
-    CARDS_COLORS: {
-        QUERIES: '',
-        ADS: '',
-        THREATS: '',
-        ADULT: '',
-    },
     StatCard: (props: { cardTheme: string }) => (
         <div data-testid={`stat-card-${props.cardTheme}`} />
     ),

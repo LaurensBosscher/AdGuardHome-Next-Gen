@@ -18,13 +18,13 @@ The information about older versions may be migrated into a separate document in
 ## [Unreleased]
 
 <!--
-## [v1.0.0] – TBA
+## [v1.1.0] – TBA
 
-## [v0.107.80] - 2026-09-03 (APPROX.)
+## [v1.0.2] - 2026-12-10 (APPROX.)
 
-See also the [v0.107.80 GitHub milestone][ms-v0.107.80].
+See also the [v1.0.2 GitHub milestone][ms-v1.0.2].
 
-[ms-v0.107.80]: https://github.com/AdguardTeam/AdGuardHome/milestone/115?closed=1
+[ms-v1.0.2]: https://github.com/AdguardTeam/AdGuardHome/milestone/118?closed=1
 
 NOTE: Add new changes BELOW THIS COMMENT.
 -->
@@ -42,9 +42,99 @@ NOTE: Add new changes BELOW THIS COMMENT.
   Browsing, Parental Control, and Safe Search features (ported from upstream
   [#8538](https://github.com/AdguardTeam/AdGuardHome/pull/8538) / [#689]).
 
+### Fixed
+
+- DHCP static lease hostnames with multiple labels or uppercase letters being rejected by the new web interface, and a case-only hostname change being reported as a duplicate ([#8786]).
+
+- The per-row switch in *DNS rewrites* toggling the first row when two rewrites share a domain ([#8791]).
+
+- IP addresses in the DHCP lease tables, the DNS rewrites result column, and the runtime clients list being sorted as strings instead of numerically in the new web interface ([#8668]).
+
+- The *query log* and *statistics* exclusion switches being unreachable in a client's settings while *Use global settings* was enabled ([#8774]).
+
+[#8668]: https://github.com/AdguardTeam/AdGuardHome/issues/8668
+[#8774]: https://github.com/AdguardTeam/AdGuardHome/issues/8774
+[#8786]: https://github.com/AdguardTeam/AdGuardHome/issues/8786
+[#8791]: https://github.com/AdguardTeam/AdGuardHome/issues/8791
+
+<!--
+NOTE: Add new changes ABOVE THIS COMMENT.
+-->
+
+## [v1.0.1] - 2026-12-01
+
+See also the [v1.0.1 GitHub milestone][ms-v1.0.1].
+
 ### Changed
 
+- Dark theme colors in the new web interface have been aligned with the design system, including dashboard charts, notifications, dropdowns, and tooltips.
 
+### Fixed
+
+- DHCP configuration validation failing instead of logging a warning for an invalid IPv6 range start.
+
+- DHCPv6 configuration accepting IPv4-mapped IPv6 addresses in `range_start`.
+
+- Interactive cards in the new web interface becoming unreachable when the pointer crossed the gap between a row and its card ([#8779]).
+
+- The query log search in the new web interface being reset to a lone quote by a stale response ([#8776]).
+
+- DNS rewrites to the same domain being rejected by the new web interface ([#8775]).
+
+- Rapid changes to global blocked services in the new web interface silently overwriting each other ([#8769]).
+
+- Query log error on shutdown ([#8770]).
+
+- The selected filter chips in the new web interface being hard to tell apart from the unselected ones ([#8745]).
+
+- The custom filtering rules editor in the new web interface no longer being resizable ([#8730]).
+
+- The dashboard percentages in the new web interface being formatted with a different number of decimals in each card ([#8763]).
+
+- The *Log out* button in the new web interface being shown when authentication is disabled ([#8746]).
+
+- The access settings in the new web interface resetting each other when one of them was saved ([#8748]).
+
+- The query log in the new web interface crashing on queries received over DNSCrypt ([#8754]).
+
+- The *Top upstreams* percentages in the new web interface not adding up to 100% ([#8738]).
+
+- The certificate details in the new web interface being hidden by a validation warning or a key/certificate mismatch ([#8727]).
+
+- The stats period labels in the new web interface showing the `last_days` key instead of the text in German and Slovak ([#8736]).
+
+- The custom rules examples and the rules editor placeholder in the new web interface missing the `^` at the end of block and allow rules ([#8726]).
+
+- Renaming a blocklist in the new web interface disabling it ([#8728]).
+
+- Caching behavior under reverse proxies ([#8599]).
+
+- Query log HTTP API panicking on invalid `limit` and `offset` query parameter values.
+
+- The new web interface blanking out or silently reloading itself when the DNS server was not running or its status check failed; it now explains the state, lists the likely causes of a stopped DNS server, and offers a retry when the check itself failed.
+
+[#8599]:     https://github.com/AdGuardTeam/AdGuardHome/issues/8599
+[#8726]:     https://github.com/AdguardTeam/AdGuardHome/issues/8726
+[#8727]:     https://github.com/AdguardTeam/AdGuardHome/issues/8727
+[#8728]:     https://github.com/AdguardTeam/AdGuardHome/issues/8728
+[#8730]:     https://github.com/AdguardTeam/AdGuardHome/issues/8730
+[#8736]:     https://github.com/AdguardTeam/AdGuardHome/issues/8736
+[#8738]:     https://github.com/AdguardTeam/AdGuardHome/issues/8738
+[#8745]:     https://github.com/AdguardTeam/AdGuardHome/issues/8745
+[#8746]:     https://github.com/AdguardTeam/AdGuardHome/issues/8746
+[#8748]:     https://github.com/AdguardTeam/AdGuardHome/issues/8748
+[#8754]:     https://github.com/AdguardTeam/AdGuardHome/issues/8754
+[#8763]:     https://github.com/AdguardTeam/AdGuardHome/issues/8763
+[#8769]:     https://github.com/AdguardTeam/AdGuardHome/issues/8769
+[#8770]:     https://github.com/AdguardTeam/AdGuardHome/issues/8770
+[#8775]:     https://github.com/AdguardTeam/AdGuardHome/issues/8775
+[#8776]:     https://github.com/AdguardTeam/AdGuardHome/issues/8776
+[#8779]:     https://github.com/AdguardTeam/AdGuardHome/issues/8779
+[ms-v1.0.1]: https://github.com/AdguardTeam/AdGuardHome/milestone/117?closed=1
+
+## [v1.0.0] - 2026-11-19
+
+See also the [v1.0.0 GitHub milestone][ms-v1.0.0].
 
 ### Security
 
@@ -61,6 +151,14 @@ NOTE: Add new changes BELOW THIS COMMENT.
 - Client settings in the new web interface: *Use global settings* now applies to Protection only, blocked services have a separate *Use global blocked services* switch, and upstream DNS servers and the DNS cache are always editable.
 
 ### Fixed
+
+- The new web interface install wizard counting the minimum password length in UTF-8 bytes and letting the server reject a password it had accepted; the minimum is now counted in characters, as the server does.
+
+- Changing the theme in the new web interface failing with `unknown language: ""` on installations that never selected a language.
+
+- Init script actions not being passed to System V and OpenWrt services.
+
+- DNS rewrites with trailing dots not matching ([#8674]).
 
 - Shutdown deadlock when looking up clients for query accounting ([#8658]).
 
@@ -150,7 +248,6 @@ NOTE: Add new changes BELOW THIS COMMENT.
     - `--no-etc-hosts`.
     - `--port`/`-p`.
 
-[#8656]:       https://github.com/AdGuardTeam/AdGuardHome/issues/8656
 [#8565]:       https://github.com/AdguardTeam/AdGuardHome/issues/8565
 [#8572]:       https://github.com/AdguardTeam/AdGuardHome/issues/8572
 [#8608]:       https://github.com/AdguardTeam/AdGuardHome/issues/8608
@@ -161,20 +258,19 @@ NOTE: Add new changes BELOW THIS COMMENT.
 [#8637]:       https://github.com/AdguardTeam/AdGuardHome/issues/8637
 [#8638]:       https://github.com/AdguardTeam/AdGuardHome/issues/8638
 [#8644]:       https://github.com/AdguardTeam/AdGuardHome/issues/8644
+[#8656]:       https://github.com/AdGuardTeam/AdGuardHome/issues/8656
 [#8658]:       https://github.com/AdguardTeam/AdGuardHome/issues/8658
 [#8661]:       https://github.com/AdguardTeam/AdGuardHome/issues/8661
 [#8670]:       https://github.com/AdguardTeam/AdGuardHome/issues/8670
 [#8671]:       https://github.com/AdguardTeam/AdGuardHome/issues/8671
+[#8674]:       https://github.com/AdguardTeam/AdGuardHome/issues/8674
 [#8677]:       https://github.com/AdguardTeam/AdGuardHome/issues/8677
 [#8681]:       https://github.com/AdguardTeam/AdGuardHome/issues/8681
 [#8686]:       https://github.com/AdguardTeam/AdGuardHome/issues/8686
 [#8699]:       https://github.com/AdguardTeam/AdGuardHome/issues/8699
 [dns-kb-list]: https://adguard-dns.io/kb/general/dns-providers/
 [go-1.27.4]:   https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM/
-
-<!--
-NOTE: Add new changes ABOVE THIS COMMENT.
--->
+[ms-v1.0.0]:   https://github.com/AdguardTeam/AdGuardHome/milestone/116?closed=1
 
 ## [v0.107.80] - 2026-11-03
 
@@ -3913,11 +4009,13 @@ See also the [v0.104.2 GitHub milestone][ms-v0.104.2].
 [ms-v0.104.2]: https://github.com/AdguardTeam/AdGuardHome/milestone/28?closed=1
 
 <!--
-[Unreleased]: https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.81...HEAD
-[v0.107.81]:  https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.80...v0.107.81
+[Unreleased]: https://github.com/AdguardTeam/AdGuardHome/compare/v1.0.2...HEAD
+[v1.0.2]:     https://github.com/AdguardTeam/AdGuardHome/compare/v1.0.1...v1.0.2
 -->
 
-[Unreleased]: https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.80...HEAD
+[Unreleased]: https://github.com/AdguardTeam/AdGuardHome/compare/v1.0.1...HEAD
+[v1.0.1]:     https://github.com/AdguardTeam/AdGuardHome/compare/v1.0.0...v1.0.1
+[v1.0.0]:     https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.80...v1.0.0
 [v0.107.80]:  https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.79...v0.107.80
 [v0.107.79]:  https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.78...v0.107.79
 [v0.107.78]:  https://github.com/AdguardTeam/AdGuardHome/compare/v0.107.77...v0.107.78
